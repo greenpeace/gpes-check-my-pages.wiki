@@ -79,3 +79,19 @@ Assuming you have:
 2. The file `sitemap.csv` created from your `sitemap.xml` as described above.
 
 you can start the tests. Depending on the size of your site, some tests can take a long time. Expect checking about 5 urls per second, 300 urls per minute.
+
+### Test the http responses and final urls
+
+The first test is to check the final urls of your redirects and the http response codes. In the folder whereyou downloaded check-my-pages and sitemap.csv run:
+
+```
+./check-my-pages -urls=sitemap.csv -http -miliseconds=100
+```
+
+This will check the http responses, mime-type, file size and final url for each url in `sitemap.csv`. It will create a file named `httpResponses.csv` in the same folder.
+
+Now open the csv and inspect the results:
+
+* Does each url has a 200 (ok) response?
+* Are the redirects correct?
+* Are the mime types correct?
