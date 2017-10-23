@@ -7,8 +7,8 @@ This page describes how to test the redirections from the old site to the new. I
 Install the following:
 
 * [wget](https://www.gnu.org/software/wget/faq.html#download) *(optional)*
-* [ecounter](https://github.com/greenpeace/ecounter)
-* [check-my-pages](https://github.com/greenpeace/check-my-pages)
+* [ecounter](https://github.com/greenpeace/gp-esecounter)
+* [check-my-pages](https://github.com/greenpeace/gpes-check-my-pages)
 
 ## Download the current sitemap
 
@@ -20,7 +20,7 @@ $ wget www.greenpeace.org/espana/sitemap.xml
 
 ## Convert the sitemap to a simple file with the  urls
 
-[Ecounter](https://github.com/greenpeace/ecounter) will search for urls in your `sitemap.xml` file and save them, one per line in `sitemap.csv`. Use the command:
+[Ecounter](https://github.com/greenpeace/gpes-ecounter) will search for urls in your `sitemap.xml` file and save them, one per line in `sitemap.csv`. Use the command:
 
 ```
 $ ./ecounter -count=urls -input=sitemap.xml -output=sitemap.csv
@@ -75,7 +75,7 @@ Now if you visit your www.greenpeace.org site, you'll be forwarded to your redir
 
 Assuming you have:
 
-1. The testing script [check-my-pages](https://github.com/greenpeace/check-my-pages) installed in your computer
+1. The testing script [check-my-pages](https://github.com/greenpeace/gpes-check-my-pages) installed in your computer
 2. The file `sitemap.csv` created from your `sitemap.xml` as described above.
 
 you can start the tests. Depending on the size of your site, some tests can take a long time. Expect checking about 5 urls per second, 300 urls per minute.
@@ -92,6 +92,23 @@ This will check the http responses, mime-type, file size and final url for each 
 
 Now open the csv and inspect the results:
 
-* Does each url has a 200 (ok) response?
+* Does each url has a 200 (ok) response (in the new site and the archive site)?
 * Are the redirects correct?
 * Are the mime types correct?
+
+### Urls that are going to be dead soon
+
+You should check that your archive site doesn't contain urls that link to, or resources from your soon to be dead site.
+
+First you should create a file with all urls from the archive `archiveurls.csv`.
+
+Then calculate the pattern of urls to avoid. In our site it's `https?://(\w|-)+.greenpeace.org/espana/.+`
+
+Finally you run the command with the checks:
+
+```
+./check-my-pages -urls=archiveurls.csv -linkpattern -cssjspattern -mediapattern -pattern='https?://(\w|-)+.greenpeace.org/espana/.+'
+```
+
+After your archive is scanned you can find the results in `linkpattern.csv`, `cssjspattern.csv` and `mediapattern.csv`. 
+
