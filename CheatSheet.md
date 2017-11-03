@@ -11,3 +11,9 @@ tail -f httpResponses.csv
 ```
 wc -l httpResponses.csv
 ```
+
+### Read a file
+
+```
+more httpResponses.csv
+```
