@@ -18,7 +18,7 @@ wc -l httpResponses.csv
 more httpResponses.csv
 ```
 
-## Change the IP of a site in your own computer
+### Change the IP of a site in your own computer
 
 To test the redirections and URLS of your site before going live.
 
@@ -40,4 +40,10 @@ Clear your browser and computer's cache:
 
 ```bash
 sudo dscacheutil -flushcache;sudo killall -HUP mDNSResponder
+```
+
+### Check for http file URLS in https sites
+
+```
+./check-my-pages -urls=crawledurls.csv -cssjspattern -mediapattern -pattern='http://.*'
 ```
